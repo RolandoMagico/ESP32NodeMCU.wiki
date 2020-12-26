@@ -18,8 +18,25 @@ enable_uart=1
 ```
 console=serial0,115200
 ```
+
 # Optional: Enable SSH access by default
 If you want to access the Raspberry Pi via SSH by default, create an empty file /boot/SSH.txt
 
+# Install Screen
+After booting the Raspberry Pi, install screen:
+```
+sudo apt-get install screen
+```
+
+# Test UART communication in loopback mode
+The pins GPIO 14 (TX) and GPIO 15 (RX) are used for UART communication. For loopback testing, connect both pins to each other.
+
+For testing, we use screen as a terminal:
+```
+sudo screen /dev/ttyAMA0 115200
+```
+For exiting screen, press Ctrl+A, than \
+
 # References
-[Configuring The GPIO Serial Port On Raspbian Jessie and Stretch Including Pi 3 and 4](https://spellfoundry.com/2016/05/29/configuring-gpio-serial-port-raspbian-jessie-including-pi-3-4/)
+- [GPIO - Raspberry Pi Documentation](https://www.raspberrypi.org/documentation/usage/gpio/)
+- [Configuring The GPIO Serial Port On Raspbian Jessie and Stretch Including Pi 3 and 4](https://spellfoundry.com/2016/05/29/configuring-gpio-serial-port-raspbian-jessie-including-pi-3-4/)
