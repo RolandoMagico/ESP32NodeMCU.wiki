@@ -33,9 +33,12 @@ The pins GPIO 14 (TX) and GPIO 15 (RX) are used for UART communication. For loop
 
 For testing, we use screen as a terminal:
 ```
-sudo screen /dev/ttyAMA0 115200
+screen /dev/serial0 115200
 ```
-For exiting screen, press Ctrl+A, than \
+
+Now you should be able to enter text. If the text is shown in the screen window, the loopback test works.
+
+For exiting screen, press ```Ctrl + A```, than ```\```.
 
 # References
 - [GPIO - Raspberry Pi Documentation](https://www.raspberrypi.org/documentation/usage/gpio/)
